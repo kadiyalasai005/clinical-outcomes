@@ -1,0 +1,75 @@
+<div class="tir-card">
+  <div class="card-header">
+    <h3>Time in range</h3>
+    <div class="spacer"></div>
+    <button 
+      class="info-icon"
+      (click)="toggleTooltip()"
+      (mouseover)="showTooltip = true"
+      (mouseleave)="showTooltip = false"
+      aria-label="Information about Time in Range"
+      aria-describedby="tir-tooltip">
+      <span>i</span>
+    </button>
+    <div 
+      id="tir-tooltip"
+      class="tooltip" 
+      *ngIf="showTooltip">
+      <div>Based on standard of care</div>
+      <div>ranges for Time in range.</div>
+    </div>
+  </div>
+
+  <div class="chart-container" *ngIf="tirData$ | async as tirData">
+    <div class="stacked-bar-wrapper">
+      <div class="stacked-bar-chart">
+        <div class="bar-container">
+          <div 
+            *ngFor="let segment of chartData"
+            class="bar-segment"
+            [style.height.%]="segment.value"
+            [style.background-color]="segment.color"
+            [class.dashed]="segment.isDashed"
+            [attr.data-percent]="segment.percent">
+          </div>
+        </div>
+      </div>
+      <div class="percentage-labels">
+        <div 
+          *ngFor="let segment of chartData; let i = index"
+          class="percentage-label"
+          [style.height.%]="segment.value"
+          [class.small-segment]="segment.percent < 5">
+          <span 
+            class="label-text"
+            [style.transform]="'translateY(' + segment.labelOffset + 'px)'">
+            {{ segment.percent }}%
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend-container">
+      <div class="legend-wrapper">
+        <div class="legend-scale">
+          <div class="legend-boxes">
+            <div 
+              *ngFor="let box of legendBoxes; let i = index"
+              class="legend-box-item">
+              <span class="legend-value start-value">{{ i === 0 ? box.startValue : '' }}</span>
+              <div 
+                class="legend-box"
+                [style.background-color]="box.color"
+                [class.dashed-box]="box.isDashed">
+              </div>
+              <span class="legend-value end-value">{{ box.endValue }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="legend-label">
+          <span>mg/dL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

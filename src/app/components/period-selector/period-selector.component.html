@@ -1,0 +1,10 @@
+<div class="period-selector" role="group" aria-label="Select reporting period">
+  <button
+    *ngFor="let period of periods"
+    [class.active]="selectedPeriod === period.value"
+    (click)="onPeriodSelect(period.value)"
+    [attr.aria-pressed]="selectedPeriod === period.value"
+    class="period-btn">
+    {{ period.label }}
+  </button>
+</div>

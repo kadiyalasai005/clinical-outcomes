@@ -1,0 +1,85 @@
+<div class="gmi-card">
+  <div class="card-header">
+    <h3>Glucose Management Indicator (GMI)</h3>
+  </div>
+
+  <div class="chart-container" *ngIf="gmiData$ | async as gmiData">
+    <div class="average-label">
+      <div class="average-title">AVERAGE GMI</div>
+      <div class="average-value">{{ averageGmi }}%</div>
+    </div>
+
+    <div class="pie-chart-wrapper">
+      <svg class="pie-chart" viewBox="0 0 280 280" aria-label="GMI distribution chart showing percentage of patients in each range">
+        <defs>
+          <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+          </filter>
+        </defs>
+        
+        <g transform="translate(140, 140)">
+          <path
+            [attr.d]="getPieSegment(0, chartData[0]?.value || 0)"
+            [attr.fill]="chartData[0]?.color || '#16a34a'"
+            stroke="none"/>
+          
+          <path
+            [attr.d]="getPieSegment(chartData[0]?.value || 0, chartData[1]?.value || 0)"
+            [attr.fill]="chartData[1]?.color || '#eab308'"
+            stroke="none"/>
+          
+          <path
+            [attr.d]="getPieSegment((chartData[0]?.value || 0) + (chartData[1]?.value || 0), chartData[2]?.value || 0)"
+            [attr.fill]="chartData[2]?.color || '#dc2626'"
+            stroke="none"/>
+        </g>
+        
+        <g *ngFor="let segment of chartData">
+          <line
+            [attr.x1]="segment.lineStartX"
+            [attr.y1]="segment.lineStartY"
+            [attr.x2]="segment.lineEndX"
+            [attr.y2]="segment.lineEndY"
+            stroke="#9ca3af"
+            stroke-width="1.5"/>
+          
+          <circle
+            [attr.cx]="segment.lineEndX"
+            [attr.cy]="segment.lineEndY"
+            r="2"
+            [attr.fill]="segment.color"/>
+          
+          <text
+            [attr.x]="segment.labelX"
+            [attr.y]="segment.labelY"
+            text-anchor="middle"
+            dominant-baseline="middle"
+            font-size="14"
+            font-weight="600"
+            [attr.fill]="segment.color">
+            {{ segment.value }}%
+          </text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="legend-container">
+      <div class="legend-wrapper">
+        <div class="legend-scale">
+          <div class="legend-boxes">
+            <div class="legend-box-item" *ngFor="let item of chartData; let i = index">
+              <span class="legend-value">{{ item.name }}</span>
+              <div 
+                class="legend-box"
+                [style.background-color]="item.color">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="legend-label">
+          <span>GMI (%)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

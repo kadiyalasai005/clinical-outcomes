@@ -1,0 +1,232 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  color: #1f2937;
+  background-color: #f9fafb;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Remove default button styles */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  
+  &:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
+
+/* Utility Classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Force color preservation for print */
+* {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  color-adjust: exact;
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
+  }
+
+  html {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  
+  *[style] {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  .print-btn,
+  .period-selector,
+  .controls-row,
+  .info-icon,
+  .tooltip {
+    display: none !important;
+  }
+
+  .clinic-outcomes-container {
+    max-width: 100%;
+    padding: 0;
+    display: block;
+    page-break-inside: avoid;
+  }
+
+  .header {
+    margin-bottom: 0.5rem;
+    page-break-after: avoid;
+  }
+
+  .metadata-lines {
+    margin-bottom: 0.5rem;
+    page-break-after: avoid;
+  }
+
+  .charts-card {
+    display: flex !important;
+    flex-direction: row !important;
+    box-shadow: none;
+    border: 1px solid #000;
+    page-break-inside: avoid;
+    margin-top: 0.5rem;
+    min-height: auto;
+    gap: 0.5rem;
+  }
+
+  .chart-column {
+    flex: 1;
+    page-break-inside: avoid;
+    border: 1px solid #000 !important;
+    padding: 1rem !important;
+    min-height: auto !important;
+    background: white !important;
+  }
+
+  .tir-card,
+  .gmi-card {
+    height: auto !important;
+    page-break-inside: avoid;
+  }
+
+  .card-header {
+    margin-bottom: 0.5rem !important;
+    page-break-after: avoid;
+  }
+
+  .chart-container {
+    page-break-inside: avoid;
+  }
+
+  .stacked-bar-wrapper {
+    height: 300px !important;
+    margin-bottom: 1rem !important;
+    page-break-inside: avoid;
+  }
+
+  .bar-container {
+    width: 60px !important;
+    height: 280px !important;
+    border: 1px solid #000 !important;
+    background: transparent !important;
+  }
+
+  .bar-segment {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  
+  .bar-segment[style*="background-color"] {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  .percentage-labels {
+    height: 280px !important;
+  }
+
+  .pie-chart-wrapper {
+    width: 240px !important;
+    height: 240px !important;
+    margin: 0 auto !important;
+  }
+
+  svg {
+    overflow: visible !important;
+  }
+
+  svg path,
+  svg rect,
+  svg circle,
+  svg line {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  .legend-container {
+    page-break-inside: avoid;
+    margin-top: 0.5rem !important;
+  }
+
+  .legend-box {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    border: 1px solid #000 !important;
+  }
+
+  .legend-box[style*="background-color"] {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  
+  div[style*="background-color"] {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  .dashed-box {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.3) 2px,
+      rgba(0, 0, 0, 0.3) 4px
+    ) !important;
+  }
+}

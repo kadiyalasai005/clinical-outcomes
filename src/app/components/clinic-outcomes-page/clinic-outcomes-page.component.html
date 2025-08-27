@@ -1,0 +1,49 @@
+<div class="clinic-outcomes-container">
+  <div class="header">
+    <h2>Clinic Outcomes</h2>
+  </div>
+
+  <div class="controls-row">
+    <app-period-selector
+      [selectedPeriod]="period$ | async"
+      (periodChange)="onPeriodChange($event)"
+      aria-label="Select reporting period">
+    </app-period-selector>
+    <button 
+      class="print-btn"
+      (click)="onPrint()"
+      aria-label="Print clinic outcomes report">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 9V2h12v7"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+      Print
+    </button>
+  </div>
+
+  <div class="metadata-lines" *ngIf="(activePatients$ | async) as activePatients">
+    <p class="primary-line">
+      Showing <strong>{{ activePatients }} patients</strong> from last 
+      <strong>{{ period$ | async }} days</strong> of available data 
+      <span *ngIf="(dateRange$ | async) as dateRange">
+        from <strong>{{ formatDate(dateRange.start) }} – {{ formatDate(dateRange.end) }}</strong>
+      </span>
+    </p>
+    <p class="caption-line">
+      Only patients with a minimum of <strong>10 days of SG data</strong> are included. 
+      <span *ngIf="(lastUpdated$ | async) as lastUpdated">
+        <strong>Last updated on {{ formatDateTime(lastUpdated) }}</strong>
+      </span>
+    </p>
+  </div>
+
+  <div class="charts-card">
+    <div class="chart-column">
+      <app-tir-card></app-tir-card>
+    </div>
+    <div class="chart-column">
+      <app-gmi-card></app-gmi-card>
+    </div>
+  </div>
+</div>
